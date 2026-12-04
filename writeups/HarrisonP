@@ -1,0 +1,84 @@
+/**
+ * TableReady reflection (Project 3).
+ *
+ * 1. What changed from the spec, and why?
+ * 
+ * Most changes were about build order and where GUI code lives, not about
+ * what the program does. We committed skeletons of {@code LinkedQueue} and
+ * {@code Party} first so {@code Waitlist} could compile (it had 19 "is
+ * undefined" errors) before the real versions were ready. We built the GUI
+ * early because the text version finished ahead of schedule. We changed the
+ * GUI wiring from the spec's {@code onAdd(String, String)} plan to
+ * {@code GuiView.onAdd(ActionListener)} and similar methods, because Swing
+ * buttons take listeners. Our first {@code GuiController} opened its own
+ * {@code JOptionPane} pop-ups. A GenAI review pointed out that this made it
+ * do view work, so we moved them into {@code GuiView} as
+ * {@code promptNewName}, {@code promptNewSize} and {@code confirmSeat}. For
+ * D4, the no-show feature added {@code missedAt}, {@code hasMissed()},
+ * {@code withMissedAt()}, a {@code Waitlist(LongSupplier clock)}
+ * constructor, {@code markNoShow()} and {@code removeExpiredNoShows()}.
+ * {@code LinkedQueue} and the other {@code Waitlist} methods stayed the
+ * same, as predicted.
+ * 
+ *
+ * 2. What does "separation of concerns" mean to you?
+ * 
+ * Each class should have one reason to change. The model decides what is
+ * true about the line: who is next, what a valid name is, when a no-show
+ * expires. The view only shows things and reads input. The controller
+ * connects the two. We could check this directly, since nothing in
+ * {@code tableReady.model} imports from {@code view} or {@code controller},
+ * and the model tests never create a {@code Scanner} or a window. If a rule
+ * changes, we should be able to say which one class changes.
+ * 
+ *
+ * Where did keeping the model and view apart pay off?
+ * The biggest win was running two views, {@code TextView} and
+ * {@code GuiView}, on the same {@code Waitlist} with no model changes. The
+ * model tests also stayed fast and simple because they needed no input or
+ * windows. Two smaller wins: {@code getParties()} returns a copy and
+ * {@code Party} is unchangeable, so neither view can damage the real line;
+ * and the injectable clock, {@code Waitlist(LongSupplier)}, let us test the
+ * 15-minute no-show rule with a fake clock instead of waiting.
+ * 
+ *
+ * 4. What did the D4 feature reveal about the design?
+ * It mostly confirmed the design: our prediction of which files would
+ * change was accurate, and {@code LinkedQueue} did not need to change. It
+ * also showed some gaps. {@code editParty} has to carry the miss mark over,
+ * which is easy to forget and needed its own test. Both controllers need
+ * their own {@code handleNoShow} and their own call to
+ * {@code removeExpiredNoShows()} before each action, so if one forgets the
+ * call, expiry behaves differently between the two views. {@code Party}
+ * should have had its time fields and the clock from the start, since both
+ * no-shows and wait quotes needed them.
+ * 
+ * If we started over, we would draw the clock into the original class
+ * diagram. We would also have {@code Waitlist} drop expired parties itself
+ * whenever it is read or changed, instead of relying on each controller to
+ * call the cleanup.
+ *
+ * 5. Where did MVC feel like overhead, and how did you handle it
+ * The overhead showed up with small features. One button meant changes in
+ * six places: {@code Party}, {@code Waitlist}, both controllers and both
+ * views. We also ended up with two copies of {@code parseSize}, one in each
+ * controller, and a GUI message that said "1 parties waiting." We handled
+ * it by writing a prediction list up front so the six-file change was a
+ * checklist, and by planning to have {@code GuiController} call
+ * {@code WaitlistController.parseSize} and delete its copy. We accepted the
+ * overhead because the clean model boundary is what made the tests easy to
+ * write.
+ * 
+ *
+ * 6. How did your approach to using GenAI shift across all three
+ * projects?
+ * In Project 1 the least amount of AI was used. In project 2 it was used a lot more.
+ * In Project 3 we used GenAI to review our plan, set up {@code .gitignore},
+ * and produce compile-ready skeletons. It also reviewed our spec and GUI
+ * code, which caught an untested stale {@code back} reference and a
+ * controller that was opening pop-ups. In D4 we used it to turn the
+ * {@code Party} skeleton into real code and tests, and we checked its work
+ * by compiling it and running the whole suite (105 tests, none failing).
+ * 
+ * 
+ */
