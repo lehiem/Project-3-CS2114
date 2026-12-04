@@ -103,12 +103,11 @@ Each member's writeup is in the `writeups/` folder.
 | `WaitlistControllerTest.java` | Kavin | New in D4. Kavin wrote all 31 tests from our scope's bad-input cases. Claude reviewed and ran them. |
 
 
-## GenAI note
+## GenAI note (since Deliverable 4)
 
-We used Claude for this deliverable:
+No code has changed since D4. Since then, we used Claude for the following:
 
-- **Planning:** we gave it our D3 README, our spec and the D4 instructions and rubric, and made sure we were doing the correct work we had left like said in the previous deliverable's READme.
-- **Code:** it helped with the D4 no-show code in `Waitlist`, the N command and No-Show button in both controllers and views, and the two D3 leftovers, checking with our prediction in our D3 Next Steps. It also generated the `Party` skeleton Kavin committed so `Waitlist` could compile; Harrison wrote the real `Party` code.
-- **Tests:** it helped write and check the 12 new `WaitlistTest` cases and all of `WaitlistControllerTest`.
-- **Checking:** it compiled the project for Java 8 and ran every test with a stand-in for `student.TestCase` that rejects numbers passed as objects, the way CS2-Support does. It broke the new `Waitlist` and controller code on purpose in 16 ways, and the tests caught every one. It also checked Harrison's `Party` against what `Waitlist` calls and broke it in 8 ways; his `PartyTest` caught every one. It ran the text version through the MVP path, no-shows and every bad-input case, and clicked through the GUI on a virtual screen. Kavin then ran all 136 tests in Eclipse with the real CS2-Support library and got a green bar.
-- **This README:** it checked over the README from our code, our D3 plan and the rubric, after Kavin made it.
+Planning: we gave it the D5 instructions and rubric to check what each row needs. It pointed out that the GUI already counts as our stretch goal, and we decided not to build wait-time quotes.
+Checking: it compiled the final code for Java 8 and reran all 136 tests with a stand-in for student.TestCase, and all of them passed. The code is the same code Kavin ran in Eclipse with the real CS2-Support at the end of D4, with a green bar.
+Slides: It reviewed our slides so that it made sense for what the rubric asks.
+This README: it reviewed this final version from our D4 README, the code and the D5 instructions.
